@@ -1,49 +1,27 @@
 ﻿# Journal des incidents
 
-Cette page recense les principaux problèmes rencontrés pendant le développement de Gestion-notes ainsi que les solutions apportées.
+Cette page recense les incidents réellement rencontrés pendant le développement et la publication de Gestion-notes.
 
-## Incident 1 – Problème d'installation des dépendances
+## Incident 1 – Échec du déploiement GitHub Pages
 
-**Problème :** Certaines dépendances Python peuvent être absentes lors de la préparation de l'environnement.
+**Date :** 1er décembre 2026
 
-**Solution :** Installer les dépendances de développement avec la commande :
+**Problème :** Le workflow GitHub Actions de déploiement du site a échoué à l'étape de publication. Les journaux indiquaient que l'artefact `github-pages` était introuvable, alors que l'étape de téléversement de l'artefact avait réussi.
 
-```bash
-python -m pip install -e ".[dev]"
-```
+**Diagnostic :** Consultation des journaux d'exécution dans l'onglet Actions du dépôt GitHub. L'artefact `github-pages.zip` avait bien été créé et téléversé.
 
-## Incident 2 – Échec des tests automatisés
+**Solution appliquée :** Relance complète du workflow GitHub Actions.
 
-**Problème :** Des tests peuvent échouer après une modification du code.
+**Résultat :** Le workflow a terminé avec succès après cette relance. Le déploiement est passé au vert.
 
-**Solution :** Consulter les messages d'erreur, corriger le code concerné et relancer les tests avec :
+**Statut :** Résolu. La cause technique initiale exacte n'a pas été formellement identifiée.
 
-```bash
-python -m pytest
-```
+## Règles de mise à jour
 
-## Incident 3 – Erreurs de qualité du code
-
-**Problème :** Ruff peut signaler des erreurs ou des problèmes de style.
-
-**Solution :** Examiner les avertissements et corriger les éléments signalés avec :
-
-```bash
-ruff check .
-```
-
-## Incident 4 – Échec d'une GitHub Action
-
-**Problème :** Un workflow GitHub Actions peut échouer pendant les tests ou le déploiement.
-
-**Solution :** Consulter les journaux d'exécution dans l'onglet Actions du dépôt GitHub, identifier l'étape en erreur et corriger le problème.
-
-## Mise à jour du journal
-
-Tout nouvel incident important doit être documenté avec :
+Tout nouvel incident réel doit être documenté avec :
 
 - La date de l'incident.
-- Une description du problème.
-- La cause identifiée, si elle est connue.
-- La solution appliquée.
-- Le statut de résolution.
+- Une description précise du problème.
+- Les éléments de diagnostic disponibles.
+- La solution effectivement appliquée.
+- Le résultat et le statut de résolution.

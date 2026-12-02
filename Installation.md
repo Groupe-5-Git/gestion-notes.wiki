@@ -1,4 +1,4 @@
-﻿# Installation – Gestion-notes
+# Installation – Gestion-notes
 
 Cette page présente les étapes nécessaires pour installer et préparer l'environnement du projet Gestion-notes.
 
@@ -28,7 +28,7 @@ Sous Windows :
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 ## Installation des dépendances

@@ -52,3 +52,33 @@ ci: configure GitHub Actions
 ## Collaboration
 
 Chaque membre doit communiquer sur les modifications réalisées et participer aux revues de code.
+
+## Hooks Git
+
+Le projet utilise des hooks Git pour automatiser certaines vérifications avant les commits.
+
+### Hook `pre-commit`
+
+Le hook `pre-commit` vérifie les fichiers préparés pour le commit :
+
+- Refuse l'ajout d'un fichier `.env`.
+- Refuse les fichiers dépassant 5 Mo.
+- Recherche la présence de clés privées dans les fichiers concernés.
+
+### Hook `commit-msg`
+
+Le hook `commit-msg` vérifie que les messages de commit respectent la convention Conventional Commits.
+
+Exemples de messages acceptés :
+
+```text
+feat(notes): ajout du classement
+fix(calcul): correction de la moyenne
+docs(wiki): mise à jour du wiki
+```
+
+Les messages ne respectant pas le format attendu sont rejetés.
+
+### Objectif
+
+Ces hooks permettent de renforcer la sécurité du dépôt et de maintenir un historique Git cohérent.

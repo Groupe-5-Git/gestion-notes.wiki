@@ -59,6 +59,65 @@ Pour exporter le classement en CSV :
 ```bash
 python -m gestion_notes donnees/exemple.csv --export classement.csv
 ```
+
+## Utilisation de la version de développement
+
+Les fonctionnalités récemment intégrées sont disponibles sur la branche `develop`.
+
+Pour utiliser cette version :
+
+```bash
+git switch develop
+git pull --ff-only origin develop
+```
+
+### Exportation en JSON
+
+```bash
+python -m gestion_notes donnees/exemple.csv --json classement.json
+```
+
+### Classement par ordre alphabétique
+
+```bash
+python -m gestion_notes donnees/exemple.csv --tri nom
+```
+
+### Classement par moyenne
+
+```bash
+python -m gestion_notes donnees/exemple.csv --tri moyenne
+```
+
+Le programme affiche également les mentions, les décisions Admis ou Ajourné et les statistiques de la promotion :
+
+- Moyenne de la promotion.
+- Médiane.
+- Écart.
+- Taux de réussite.
+
+### Affichage de l'aide
+
+```bash
+python -m gestion_notes --help
+```
+
+## Activation des hooks Git
+
+Sur la branche `develop`, exécuter :
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Vérifier la configuration :
+
+```bash
+git config --get core.hooksPath
+```
+
+Le résultat attendu est `.githooks`.
+
 ## Exécution des tests
 
 ```bash

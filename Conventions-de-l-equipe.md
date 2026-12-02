@@ -10,17 +10,18 @@ Cette page présente les règles communes adoptées par l'équipe pour organiser
 
 ## Convention de nommage des branches
 
-Les branches suivent cette structure :
+Les branches suivent les conventions suivantes :
 
-```text
-feature/<numero>-<description>
-```
+- `feature/<numero>-<sujet>` : nouvelle fonctionnalité.
+- `fix/<numero>-<sujet>` : correction d'un bug.
+- `docs/<numero>-<sujet>` : documentation.
+- `release/<version>` : préparation d'une version.
+- `hotfix/<version>` : correction d'un bug en production.
 
-Exemple :
+Exemple : `feature/15-github-wiki`
 
-```text
-feature/15-github-wiki
-```
+Les branches `main` et `develop` sont protégées. Les push directs, les force-push et leur suppression sont interdits.
+
 
 ## Pull Requests
 
@@ -28,6 +29,12 @@ feature/15-github-wiki
 - Les Pull Requests ciblent la branche develop, sauf procédure particulière de release ou de correction.
 - Un autre membre de l'équipe doit effectuer une revue avant la fusion.
 - Les commits directs sur main et develop sont interdits.
+- Effectuer un `git rebase -i develop` avant la revue des branches de fonctionnalité ou de correction.
+- Associer chaque Pull Request à son issue avec `Closes #numero`.
+- Obtenir au moins une approbation accompagnée d'une revue argumentée.
+- Attendre la réussite de la CI obligatoire avant la fusion.
+- Résoudre les éventuels conflits avant la fusion.
+
 
 ## Convention des messages de commit
 
@@ -78,6 +85,27 @@ docs(wiki): mise à jour du wiki
 ```
 
 Les messages ne respectant pas le format attendu sont rejetés.
+
+### Activation des hooks Git
+
+Chaque membre doit activer les hooks dans son dépôt local :
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Pour vérifier leur activation :
+
+```bash
+git config --get core.hooksPath
+```
+
+Résultat attendu : `.githooks`.
+
+Le fichier `.gitattributes` impose les fins de ligne Unix pour les scripts des hooks, notamment sous Windows.
+
+La CI vérifie également les messages de commit afin de garantir le respect des conventions même lorsque les hooks locaux sont contournés.
+
 
 ### Objectif
 

@@ -249,3 +249,49 @@ Les résultats expérimentaux présentés proviennent des exécutions du projet.
 - [[Documentation GitHub — Sécurité de pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
 - [[Tarification officielle Gemini](https://ai.google.dev/gemini-api/docs/pricing)](https://ai.google.dev/gemini-api/docs/pricing)
 - [[Conditions d'utilisation Gemini](https://ai.google.dev/gemini-api/terms)](https://ai.google.dev/gemini-api/terms)
+
+<html><body>
+<!--StartFragment--><h2><span>11. Validation finale sur GitHub Actions</span></h2><p><span>Le 3 décembre 2026, AI Code Guardian a été intégré aux branches develop et main, puis activé sur GitHub Actions.</span></p><p><span>Une pull request expérimentale (#59) contenant volontairement une division par zéro a permis de valider le fonctionnement réel de l'automatisation.</span></p>
+Indicateur | Résultat
+-- | --
+Tests automatisés | 131/131
+Déclenchement automatique | Réussi
+Moteur | Gemini 3.5 Flash-Lite
+Couverture | 100 %
+Anomalies attendues détectées | 1/1
+Observations rejetées | 0
+Temps d'inférence | 1,14 s
+Durée totale du workflow | 35 s
+Publication automatique | Réussie
+
+<p><span>La clé API est stockée dans l'environnement GitHub ai-guardian-production, dont l'accès est limité à main. L'approbation de déploiement a été désactivée pour permettre une exécution automatique. L'approbation humaine avant fusion des pull requests demeure obligatoire.</span></p><p><span>Le moteur de secours Ollama est implémenté, mais son basculement automatique n'a pas encore été validé en conditions réelles. Ce test est reporté.</span></p><p><span>La PR expérimentale a été fermée sans fusion afin de ne pas introduire le bug volontaire dans le projet.</span></p><h3><span>Preuves de validation</span></h3><ul><li><p><a href="https://github.com/Groupe-5-Git/gestion-notes/pull/59"><span>Pull request expérimentale #59</span></a></p></li><li><p><a href="https://github.com/Groupe-5-Git/gestion-notes/actions/runs/47041664454"><span>Exécution du workflow hybride</span></a></p></li><li><p><a href="https://github.com/Groupe-5-Git/gestion-notes/pull/59#issuecomment-7368770229"><span>Rapport automatique de Gemini</span></a></p></li></ul><!--EndFragment-->
+</body>
+</html>## 11. Validation finale sur GitHub Actions
+
+Le 3 décembre 2026, AI Code Guardian a été intégré aux branches develop et main, puis activé sur GitHub Actions.
+
+Une pull request expérimentale (#59) contenant volontairement une division par zéro a permis de valider le fonctionnement réel de l'automatisation.
+
+| Indicateur | Résultat |
+|---|---:|
+| Tests automatisés | 131/131 |
+| Déclenchement automatique | Réussi |
+| Moteur | Gemini 3.5 Flash-Lite |
+| Couverture | 100 % |
+| Anomalies attendues détectées | 1/1 |
+| Observations rejetées | 0 |
+| Temps d'inférence | 1,14 s |
+| Durée totale du workflow | 35 s |
+| Publication automatique | Réussie |
+
+La clé API est stockée dans l'environnement GitHub ai-guardian-production, dont l'accès est limité à main. L'approbation de déploiement a été désactivée pour permettre une exécution automatique. L'approbation humaine avant fusion des pull requests demeure obligatoire.
+
+Le moteur de secours Ollama est implémenté, mais son basculement automatique n'a pas encore été validé en conditions réelles. Ce test est reporté.
+
+La PR expérimentale a été fermée sans fusion afin de ne pas introduire le bug volontaire dans le projet.
+
+### Preuves de validation
+
+- [[Pull request expérimentale #59](https://github.com/Groupe-5-Git/gestion-notes/pull/59)](https://github.com/Groupe-5-Git/gestion-notes/pull/59)
+- [[Exécution du workflow hybride](https://github.com/Groupe-5-Git/gestion-notes/actions/runs/47041664454)](https://github.com/Groupe-5-Git/gestion-notes/actions/runs/47041664454)
+- [[Rapport automatique de Gemini](https://github.com/Groupe-5-Git/gestion-notes/pull/59#issuecomment-7368770229)](https://github.com/Groupe-5-Git/gestion-notes/pull/59#issuecomment-7368770229)
